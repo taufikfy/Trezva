@@ -166,8 +166,28 @@ export async function askAiAssistant(
         return { text: String(data.text), source: 'gemini' };
       }
     } catch {
-      // Fallback to local smart engine if Edge Function is not deployed yet
+      // Fallback to Vercel API or local smart engine
     }
+  }
+
+  try {
+    const response = await fetch('/api/ai-assistant', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        mode,
+        prompt: prompts[mode],
+        systemPrompt: systemPrompts[mode],
+      }),
+    });
+    if (response.ok) {
+      const data = (await response.json()) as { text?: string };
+      if (data?.text) {
+        return { text: String(data.text), source: 'gemini' };
+      }
+    }
+  } catch {
+    // Fallback to local smart engine if serverless AI is unavailable
   }
 
   return {
