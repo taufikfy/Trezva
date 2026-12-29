@@ -1,8 +1,7 @@
 const DEFAULT_MODELS = [
+  'gemini-3.5-flash-lite',
+  'gemini-3.1-flash-lite',
   'gemini-3.8-flash',
-  'gemini-3.6-flash',
-  'gemini-2.5-flash',
-  'gemini-2.5-flash-lite',
 ];
 
 async function callGemini(model, apiKey, prompt, systemPrompt) {
@@ -13,14 +12,16 @@ async function callGemini(model, apiKey, prompt, systemPrompt) {
     maxOutputTokens: 900,
   };
 
-  if (model.startsWith('gemini-3')) {
+  if (model.includes('flash-lite') && model.startsWith('gemini-3')) {
+    generationConfig.thinkingConfig = { thinkingLevel: 'MINIMAL' };
+  } else if (model.startsWith('gemini-3')) {
     generationConfig.thinkingConfig = { thinkingLevel: 'LOW' };
   } else if (model.startsWith('gemini-2.5')) {
     generationConfig.thinkingConfig = { thinkingBudget: 0 };
   }
 
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 20000);
+  const timer = setTimeout(() => controller.abort(), 11000);
 
   try {
     const response = await fetch(endpoint, {
