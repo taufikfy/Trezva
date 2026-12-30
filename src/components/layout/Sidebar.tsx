@@ -82,12 +82,12 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
       {mobileOpen && (
         <div
           onClick={onCloseMobile}
-          className="fixed inset-0 bg-slate-950/60 backdrop-blur-[2px] z-40 lg:hidden no-print"
+          className="fixed inset-0 bg-slate-950/60 backdrop-blur-[2px] z-50 lg:hidden no-print"
         />
       )}
 
       <aside
-        className={`fixed lg:sticky top-0 left-0 z-50 h-screen w-72 bg-gradient-to-b from-[#081529] via-[#0B223E] to-[#0E2F54] text-white flex flex-col border-r border-[#D4AF37]/15 shadow-2xl lg:shadow-none transform transition-transform duration-200 no-print ${
+        className={`fixed lg:sticky top-0 left-0 z-[60] lg:z-30 h-screen w-72 bg-gradient-to-b from-[#081529] via-[#0B223E] to-[#0E2F54] text-white flex flex-col border-r border-[#D4AF37]/15 shadow-2xl lg:shadow-none transform transition-transform duration-200 no-print ${
           mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         }`}
       >

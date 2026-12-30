@@ -180,10 +180,10 @@ export function AuditPanel() {
                   key={f.tx.id}
                   className="p-3.5 rounded-2xl border border-slate-200/90 bg-slate-50/60 space-y-2.5 font-num"
                 >
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+                  <div className="space-y-1">
+                    <div className="flex items-center justify-between gap-2">
                       <span
-                        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold border ${
+                        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold border shrink-0 ${
                           isHigh
                             ? 'bg-red-50 text-red-700 border-red-200'
                             : 'bg-orange-50 text-bri-orange border-orange-200'
@@ -192,13 +192,13 @@ export function AuditPanel() {
                         <AlertTriangle className="w-3 h-3" />
                         Risiko {f.risk}
                       </span>
-                      <span className="text-xs font-extrabold text-slate-900">
-                        {getBranchName(state.branches, f.tx.branchId)}
+                      <span className="text-xs font-extrabold font-money text-slate-900 shrink-0">
+                        {formatRp(nom)}
                       </span>
                     </div>
-                    <span className="text-xs font-extrabold text-slate-900 shrink-0">
-                      {formatRp(nom)}
-                    </span>
+                    <p className="text-xs font-extrabold text-slate-900">
+                      {getBranchName(state.branches, f.tx.branchId)}
+                    </p>
                   </div>
 
                   <p className="text-[11px] text-slate-500">

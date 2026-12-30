@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { CalendarDays, Download, Printer, TrendingDown, TrendingUp } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import type { DailyBranchClosing, DailyClosing } from '../../types/database';
@@ -66,6 +66,7 @@ export function ProfitLossAnalytics() {
   const [selectedYear, setSelectedYear] = useState<number>(currentYear);
   const [selectedMonth, setSelectedMonth] = useState<number>(currentMonth);
   const [includeLiveToday, setIncludeLiveToday] = useState<boolean>(true);
+  const chartScrollRef = useRef<HTMLDivElement>(null);
 
   // Build synthetic closing snapshot for today's unclosed live transactions
   const liveTodayClosing = useMemo<DailyClosing | null>(() => {
@@ -332,6 +333,18 @@ export function ProfitLossAnalytics() {
       ? `${MONTH_NAMES[selectedMonth - 1]} ${selectedYear}`
       : `Tahun ${selectedYear}`;
 
+  // Auto-scroll bar chart on mobile so the latest active date/month is visible right away
+  useEffect(() => {
+    const el = chartScrollRef.current;
+    if (!el || analysis.activeBuckets.length === 0) return;
+    const lastActive = analysis.activeBuckets[analysis.activeBuckets.length - 1];
+    const idx = analysis.buckets.findIndex((b) => b.key === lastActive.key);
+    if (idx < 0 || analysis.buckets.length === 0) return;
+    const ratio = (idx + 0.5) / analysis.buckets.length;
+    const targetScroll = Math.max(0, ratio * el.scrollWidth - el.clientWidth * 0.65);
+    el.scrollLeft = targetScroll;
+  }, [analysis.activeBuckets, analysis.buckets, mode, selectedMonth, selectedYear]);
+
   const positiveTotal = Math.max(0, analysis.profitBrilink) + Math.max(0, analysis.profitPulsa);
   const brilinkSharePct =
     positiveTotal > 0 ? Math.round((Math.max(0, analysis.profitBrilink) / positiveTotal) * 100) : 50;
@@ -589,6 +602,9 @@ export function ProfitLossAnalytics() {
             <span className="inline-flex items-center gap-1.5">
               <span className="w-2.5 h-2.5 rounded-xs bg-red-500" /> Rugi
             </span>
+            <span className="sm:hidden text-[10px] font-medium text-slate-400">
+              • Geser grafik ↔
+            </span>
           </div>
         </div>
 
@@ -603,7 +619,7 @@ export function ProfitLossAnalytics() {
             </p>
           </div>
         ) : (
-          <div className="overflow-x-auto pb-2">
+          <div ref={chartScrollRef} className="overflow-x-auto pb-2">
             <div
               className={`flex items-end gap-1.5 h-48 pt-6 ${
                 mode === 'monthly' ? 'min-w-[640px]' : 'min-w-[480px]'

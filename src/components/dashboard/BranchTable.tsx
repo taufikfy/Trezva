@@ -71,6 +71,10 @@ export function BranchTable({
         </select>
       </div>
 
+      <div className="sm:hidden px-4 py-1.5 bg-slate-50/70 border-b border-slate-100 text-[10px] font-semibold text-slate-400 flex items-center justify-between">
+        <span>Geser tabel ke kanan untuk detail profit</span>
+        <span>↔</span>
+      </div>
       <div className="overflow-x-auto">
         <table className="treasury-table font-num">
           <thead className="bg-slate-50/90 text-slate-500 uppercase text-[10px] font-bold tracking-wider border-b border-slate-200/70">

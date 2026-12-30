@@ -90,7 +90,8 @@ export function PulsaPage() {
           <ShoppingBag
             className={`w-3.5 h-3.5 shrink-0 ${activeTab === 'sampingan' ? 'text-bri-orange' : 'text-slate-400'}`}
           />
-          <span className="truncate">Warung / Parfum / Lampu ({sideList.length})</span>
+          <span className="sm:hidden truncate">Sampingan ({sideList.length})</span>
+          <span className="hidden sm:inline truncate">Warung / Parfum / Lampu ({sideList.length})</span>
         </button>
       </div>
 
