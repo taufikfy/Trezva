@@ -56,7 +56,7 @@ export function DashboardPage() {
             <button
               type="button"
               onClick={() => navigate('/ai-center')}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-bri-orange hover:bg-bri-orangeHover text-white text-xs font-bold shrink-0 shadow-md transition-all cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-bri-orange hover:bg-bri-orangeHover text-white text-xs font-bold shrink-0 shadow-md transition-all cursor-pointer"
             >
               <Sparkles className="w-3.5 h-3.5" />
               <span>Buka AI Command Center</span>
@@ -97,7 +97,7 @@ export function DashboardPage() {
 
   return (
     <section className="space-y-5 sm:space-y-6">
-      <div className="relative overflow-hidden bg-gradient-to-br from-bri-navy via-bri-dark to-bri-blue rounded-3xl p-5 sm:p-7 text-white shadow-xl border border-white/10">
+      <div className="relative overflow-hidden bg-gradient-to-br from-bri-navy via-bri-dark to-bri-blue rounded-3xl p-4 sm:p-7 text-white shadow-xl border border-white/10">
         <div className="absolute inset-0 treasury-grid-bg opacity-40 pointer-events-none" />
         <div className="relative z-10">
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -114,12 +114,12 @@ export function DashboardPage() {
             </span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mt-5 font-num">
-            <div className="p-4 rounded-2xl bg-white/[0.08] border border-white/15 backdrop-blur-xs">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-4 mt-4 sm:mt-5 font-num">
+            <div className="p-3.5 sm:p-4 rounded-2xl bg-white/[0.08] border border-white/15 backdrop-blur-xs">
               <p className="text-[11px] text-slate-300 font-semibold">
                 {isPerBranch ? 'Total Saldo Digital' : 'Cash Awal Hari Ini'}
               </p>
-              <p className="text-lg sm:text-xl font-bold font-money mt-1">
+              <p className="text-base sm:text-xl font-bold font-money break-words mt-1">
                 {formatRp(isPerBranch ? (branch?.totalDigitalAkhir ?? 0) : (branch?.cashAwal ?? 0))}
               </p>
               {isPerBranch && (
@@ -128,11 +128,11 @@ export function DashboardPage() {
                 </p>
               )}
             </div>
-            <div className="p-4 rounded-2xl bg-white/[0.08] border border-white/15 backdrop-blur-xs">
+            <div className="p-3.5 sm:p-4 rounded-2xl bg-white/[0.08] border border-white/15 backdrop-blur-xs">
               <p className="text-[11px] text-slate-300 font-semibold">
                 {isPerBranch ? 'Total Aset Loket' : 'Net Perubahan Cash'}
               </p>
-              <p className="text-lg sm:text-xl font-bold font-money mt-1">
+              <p className="text-base sm:text-xl font-bold font-money break-words mt-1">
                 {isPerBranch
                   ? formatRp(branch?.totalAsetCabang ?? 0)
                   : `${net >= 0 ? '+' : ''}${formatRp(net)}`}
@@ -143,11 +143,11 @@ export function DashboardPage() {
                 </p>
               )}
             </div>
-            <div className="p-4 rounded-2xl bg-gradient-to-br from-[#B5891C] via-[#C59B27] to-[#D4AF37] text-white shadow-lg shadow-black/30">
+            <div className="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-br from-[#B5891C] via-[#C59B27] to-[#D4AF37] text-white shadow-lg shadow-black/30">
               <p className="text-[11px] text-amber-50/95 font-bold uppercase tracking-wider">
                 Uang CASH Akhir (Laci)
               </p>
-              <p className="text-xl sm:text-[22px] font-bold font-money mt-1">
+              <p className="text-lg sm:text-[22px] font-bold font-money break-words mt-1">
                 {formatRp(branch?.cashAkhir ?? 0)}
               </p>
             </div>

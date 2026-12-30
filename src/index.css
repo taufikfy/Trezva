@@ -24,6 +24,11 @@
 }
 
 @layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
+
   body {
     font-family: var(--font-sans);
     background-color: #f7f8fa;
@@ -38,6 +43,10 @@
     font-family: var(--font-display);
     letter-spacing: -0.02em;
   }
+}
+
+.overflow-x-auto {
+  -webkit-overflow-scrolling: touch;
 }
 
 /* Tabular numerals on Inter (safe on tables, cards, and containers without changing prose font) */

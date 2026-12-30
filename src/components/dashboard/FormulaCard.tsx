@@ -33,7 +33,7 @@ export function FormulaCard({
   return (
     <div className="treasury-card rounded-3xl overflow-hidden">
       {/* Executive Ribbon Header */}
-      <div className="bg-gradient-to-r from-[#0A192F] via-[#0D2B4D] to-[#153E6B] px-5 sm:px-6 py-4 text-white flex flex-wrap items-center justify-between gap-3">
+      <div className="bg-gradient-to-r from-[#0A192F] via-[#0D2B4D] to-[#153E6B] px-4 sm:px-6 py-3.5 sm:py-4 text-white flex flex-wrap items-center justify-between gap-3">
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#D4AF37]/90">
@@ -74,10 +74,10 @@ export function FormulaCard({
       </div>
 
       {/* Sculpted Metric Formula Grid */}
-      <div className="p-5 sm:p-6 space-y-5">
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr_auto_1.15fr] gap-3 items-center">
+      <div className="p-3.5 sm:p-6 space-y-4 sm:space-y-5">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr_auto_1.15fr] gap-2.5 sm:gap-3 items-center">
           {/* Saldo Digital / Rekening Pusat */}
-          <div className="p-4 sm:p-5 rounded-2xl bg-[#F2F5FA] border border-slate-200/90 space-y-2">
+          <div className="p-3.5 sm:p-5 rounded-2xl bg-[#F2F5FA] border border-slate-200/90 space-y-1.5 sm:space-y-2">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-bold uppercase tracking-wider text-bri-blue">
                 {isPerBranch ? 'Total Saldo Digital' : 'Rekening Pusat'}
@@ -86,7 +86,7 @@ export function FormulaCard({
                 <Building2 className="w-4 h-4" />
               </div>
             </div>
-            <p className="text-lg sm:text-xl font-bold text-slate-900 font-money">
+            <p className="text-base sm:text-xl font-bold text-slate-900 font-money break-words">
               {formatRp(saldoDigital)}
             </p>
             <p className="text-[11px] text-slate-500 font-medium">
@@ -101,7 +101,7 @@ export function FormulaCard({
           </div>
 
           {/* Total Cash */}
-          <div className="p-4 sm:p-5 rounded-2xl bg-[#FCF9EE] border border-[#D4AF37]/40 space-y-2">
+          <div className="p-3.5 sm:p-5 rounded-2xl bg-[#FCF9EE] border border-[#D4AF37]/40 space-y-1.5 sm:space-y-2">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-bold uppercase tracking-wider text-[#9A7414]">
                 Total Uang CASH
@@ -110,7 +110,7 @@ export function FormulaCard({
                 <Banknote className="w-4 h-4" />
               </div>
             </div>
-            <p className="text-lg sm:text-xl font-bold text-slate-900 font-money">
+            <p className="text-base sm:text-xl font-bold text-slate-900 font-money break-words">
               {formatRp(combinedCash)}
             </p>
             <p className="text-[11px] text-slate-500 font-medium font-num">
@@ -125,7 +125,7 @@ export function FormulaCard({
           </div>
 
           {/* Total Saldo Akhir */}
-          <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-bri-navy via-bri-dark to-bri-blue text-white shadow-lg shadow-bri-navy/20 ring-1 ring-white/15 space-y-2">
+          <div className="p-3.5 sm:p-5 rounded-2xl bg-gradient-to-br from-bri-navy via-bri-dark to-bri-blue text-white shadow-lg shadow-bri-navy/20 ring-1 ring-white/15 space-y-1.5 sm:space-y-2">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-bold uppercase tracking-wider text-[#D4AF37]">
                 Total Saldo Akhir
@@ -134,7 +134,7 @@ export function FormulaCard({
                 <Vault className="w-4 h-4" />
               </div>
             </div>
-            <p className="text-xl sm:text-[22px] font-bold text-white font-money">
+            <p className="text-lg sm:text-[22px] font-bold text-white font-money break-words">
               {formatRp(totalSaldoAkhir)}
             </p>
             <p className="text-[11px] text-slate-300/90 font-medium">

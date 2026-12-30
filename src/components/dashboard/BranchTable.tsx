@@ -60,7 +60,7 @@ export function BranchTable({
         <select
           value={selectedBranch}
           onChange={(e) => onSelectBranch(e.target.value)}
-          className="treasury-input !w-auto px-3 py-2 text-xs font-semibold text-slate-700"
+          className="treasury-input w-full sm:!w-auto px-3 py-2 text-xs font-semibold text-slate-700"
         >
           <option value="all">Semua Loket ({branches.length})</option>
           {branches.map((b) => (
